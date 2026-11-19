@@ -69,6 +69,8 @@ EOF
   cmd+=("$@")
 
   "${cmd[@]}"
+
+  ln -sfn "$BUILDDIR/compile_commands.json" "$REPOROOT/compile_commands.json"
 )
 
 aap-configure() {
