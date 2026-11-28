@@ -27,7 +27,7 @@ EOF
     echo "Build $REPOBASE in \$BUILDDIR."
     cat <<'EOF'
 Uses:
-  cmake --build "$BUILDDIR" --parallel ${AAP_BUILD_JOBS:-$(nproc)}
+  cmake --build "$BUILDDIR" --parallel ${AAP_BUILD_JOBS:-$((2 * $(nproc)))}
 EOF
     exit 0
   fi
@@ -56,7 +56,7 @@ EOF
     esac
   done
 
-  local -a cmd=(cmake --build "$BUILDDIR" --config "${AAP_BUILD_TYPE:-Debug}" --parallel "${AAP_BUILD_JOBS:-$(nproc)}")
+  local -a cmd=(cmake --build "$BUILDDIR" --config "${AAP_BUILD_TYPE:-Debug}" --parallel "${AAP_BUILD_JOBS:-$((2 * $(nproc)))}")
   cmd+=("$@")
 
   "${cmd[@]}"
