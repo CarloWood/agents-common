@@ -40,7 +40,7 @@ EOF
   # This variable points to a host directory, if set. We can't use it.
   unset AVA_DEBUG_OUTPUT_DIR
   if [[ $filter == 1 ]]; then
-    ctest -j8 --test-dir "$BUILDDIR" --output-on-failure "$@" | awk '
+    ctest -j16 --test-dir "$BUILDDIR" --output-on-failure "$@" | awk '
       /^[[:space:]]*[0-9]+\/[0-9]+ Test / { next }                 # Per-test progress lines.
       /^[[:space:]]*Start[[:space:]]+[0-9]/ { next }               # Parallel "Start N:" banners.
       /^The following tests did not run:/ { next }                 # Skipped-list header.
@@ -52,7 +52,7 @@ EOF
       { print }
     '
   else
-    ctest -j8 --test-dir "$BUILDDIR" --output-on-failure "$@"
+    ctest -j16 --test-dir "$BUILDDIR" --output-on-failure "$@"
   fi
 )
 
